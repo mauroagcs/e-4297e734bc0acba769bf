@@ -26,12 +26,13 @@ textarea{width:100%;min-height:120px;font:inherit;color:inherit;background:var(-
 const $=i=>document.getElementById(i),h=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>");
 /* Chaves próprias: o app da Ortopedia está na mesma origem (mauroagcs.github.io) e usa "estudo.*". */
 const DIA=864e5,K="camara.st1",KK="camara.k",SIMN=30;let D,M={},Q={},S,ses,inst,tick;
-/* Dados de cada edital: Câmara (Edital nº 8, subitem 8.11.2); Cofen (Edital nº 1/2026, Anexo I e subitem 11.4.2). */
+/* Dados de cada edital: Câmara (Edital nº 8, subitem 8.11.2); Cofen (Edital nº 1/2026, Anexo I e subitem 11.4.2); ANPD (Edital nº 1, subitens 7.2 e 8.11.2). */
 const CFG={camara:{nome:"Câmara",sub:"Analista Legislativo · Registro e Redação",prova:"2027-01-17",dia:"Domingo, 17 de janeiro de 2027. Portões fecham às 8h; provas objetivas a partir das 8h30 (Edital nº 8).",sub_sim:"8.11.2"},
-  cofen:{nome:"Cofen",sub:"Analista Técnico · código 406 (Quadrix)",prova:"2027-02-28",dia:"Domingo, 28 de fevereiro de 2027, à tarde (Edital nº 1/2026, Anexo I).",sub_sim:"11.4.2"}};
+  cofen:{nome:"Cofen",sub:"Analista Técnico · código 406 (Quadrix)",prova:"2027-02-28",dia:"Domingo, 28 de fevereiro de 2027, à tarde (Edital nº 1/2026, Anexo I).",sub_sim:"11.4.2"},
+  anpd:{nome:"ANPD",sub:"Especialista em Regulação · Formação 2, Direito (Cebraspe)",prova:"2027-04-18",dia:"Domingo, 18 de abril de 2027, à tarde, com 5 horas de prova (Edital nº 1, subitem 7.2 e Anexo I).",sub_sim:"8.11.2"}};
 const ler=k=>{try{return localStorage.getItem(k)}catch(e){return null}},gravar=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 try{S=JSON.parse(ler(K))}catch(e){}S=Object.assign({r:{},sims:[],sim:null,simPor:{}},S);
-const iso0=new Date();if(!CFG[S.c])S.c=iso0.toISOString().slice(0,10)>CFG.camara.prova?"cofen":"camara";
+if(!CFG[S.c]){const hj=new Date().toISOString().slice(0,10);S.c=Object.keys(CFG).find(k=>CFG[k].prova>=hj)||"anpd"}
 const cf=()=>CFG[S.c],doC=m=>(m.c||"camara")===S.c,MODS=()=>D.mods.filter(doC);
 const salvar=()=>gravar(K,JSON.stringify(S));
 const iso=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
